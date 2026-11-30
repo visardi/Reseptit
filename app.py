@@ -44,7 +44,8 @@ def show_recipe(recipe_id):
     recipe = recipes.get_recipe(recipe_id)
     if not recipe:
         abort(404)
-    return render_template("show_recipe.html", recipe=recipe)
+    classes = recipes.get_classes(recipe_id)
+    return render_template("show_recipe.html", recipe=recipe, classes=classes)
 
 @app.route("/new_recipe")
 def new_recipe():
@@ -55,7 +56,6 @@ def new_recipe():
 @app.route("/create_recipe", methods=["POST"])
 def create_recipe():
     require_login()
-    print("CREATE_RECIPE KÄYNNISTYI")
 
     name = request.form["name"]
     if not name or len(name) > 50:
@@ -76,7 +76,6 @@ def create_recipe():
         if entry:
             parts = entry.split(":")
             classes.append((parts[0], parts[1]))
-    print("CLASSES:", classes)
     recipes.add_recipe(name, cooking_time, ingredients, instructions, user_id, classes)
 
     return redirect("/")

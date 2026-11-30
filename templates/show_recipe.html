@@ -30,6 +30,18 @@
   <p>
     Käyttäjä: <a href="/user/{{ recipe.user_id }}">{{ recipe.username }}</a>
   </p>
+  {% if classes %}
+  <p>
+    Luokat:
+    <ul>
+    {% for class in classes %}
+    <li>{{ class.title }}: {{ class.value }}</li>
+    {% endfor %}
+    </ul>
+  </p>
+  {% endif %}
+
+
   <p>
     <a href="/">Takaisin</a>
   </p>
