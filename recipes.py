@@ -45,13 +45,20 @@ def get_recipe(recipe_id):
             WHERE recipes.user_id = users.id AND recipes.id = ?"""
     return db.query(sql,[recipe_id])[0]
 
-def update_recipe(recipe_id, name, cooking_time, ingredients, instructions):
+def update_recipe(recipe_id, name, cooking_time, ingredients, instructions, classes):
     sql = """UPDATE recipes SET name = ?,
                                 cooking_time = ?,
                                 ingredients = ?,
                                 instructions = ?
                             WHERE id = ?"""
     db.execute(sql, [name, cooking_time, ingredients, instructions, recipe_id])
+
+    sql = "DELETE FROM item_classes WHERE recipe_id = ?"
+    db.execute(sql, [recipe_id])
+
+    sql = "INSERT INTO item_classes (recipe_id, title, value) VALUES (?, ?, ?)"
+    for title, value in classes:
+        db.execute(sql, [recipe_id, title,  value])
 
 def remove_recipe(recipe_id):
     sql = "DELETE FROM recipes WHERE id = ?"
