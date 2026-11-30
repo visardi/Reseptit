@@ -61,6 +61,9 @@ def update_recipe(recipe_id, name, cooking_time, ingredients, instructions, clas
         db.execute(sql, [recipe_id, title,  value])
 
 def remove_recipe(recipe_id):
+    sql = "DELETE FROM item_classes WHERE recipe_id = ?"
+    db.execute(sql, [recipe_id])
+
     sql = "DELETE FROM recipes WHERE id = ?"
     db.execute(sql, [recipe_id])
 
