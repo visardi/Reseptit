@@ -109,7 +109,12 @@
             <p>{{ review[0] }}</p>
             <small>{{ review[2] }}</small>
         </li>
+
+        {% if session.user_id == review[4] %}
+        <a href="/edit_review/{{ recipe.id }}">Muokkaa arvostelua</a>
+        {% endif %}
     {% endfor %}
+  
 </ul>
 </body>
 

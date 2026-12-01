@@ -88,7 +88,8 @@ def get_reviews(recipe_id):
     sql = """SELECT reviews.comment,
                     reviews.rating,
                     reviews.created_at,
-                    users.username
+                    users.username,
+                    reviews.user_id
                     FROM reviews
                     JOIN users ON reviews.user_id = users.id
                     WHERE reviews.recipe_id = ?
@@ -105,3 +106,24 @@ def get_average_rating(recipe_id):
     result = db.query(sql, [recipe_id])
 
     return result[0]
+
+def update_review(recipe_id, user_id, rating, comment):
+    sql = """UPDATE reviews
+        SET rating = ?, comment = ?
+        WHERE recipe_id = ? AND user_id = ?"""
+
+    db.execute(sql, [rating, comment, recipe_id, user_id]) 
+
+
+def get_review(recipe_id, user_id):
+    sql = """
+        SELECT rating, comment
+        FROM reviews
+        WHERE recipe_id = ? AND user_id = ?"""
+
+    result = db.query(sql, [recipe_id, user_id])
+
+    if result:
+        return result[0]
+
+    return None

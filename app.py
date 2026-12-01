@@ -44,6 +44,7 @@ def show_recipe(recipe_id):
     recipe = recipes.get_recipe(recipe_id)
     if not recipe:
         abort(404)
+    
     classes = recipes.get_classes(recipe_id)
     reviews = recipes.get_reviews(recipe_id)
     average_rating, review_count = recipes.get_average_rating(recipe_id)
@@ -101,6 +102,45 @@ def create_review():
     recipes.add_review(recipe_id, session["user_id"], rating, comment)
 
     return redirect(f"/recipe/{recipe_id}")
+
+@app.route("/update_review", methods=["POST"])
+def update_review():
+    require_login()
+
+    recipe_id = request.form["recipe_id"]
+    rating = request.form["rating"]
+    comment = request.form["comment"]
+
+    if not rating.isdigit() or not 1 <= int(rating) <= 5:
+        abort(400)
+
+    if not comment or len(comment) > 1000:
+        abort(400)
+
+    review = recipes.get_review(recipe_id, session["user_id"])
+
+    if not review:
+        abort(403)
+
+    recipes.update_review(recipe_id, session["user_id"], int(rating), comment)
+
+    return redirect(f"/recipe/{recipe_id}")
+
+@app.route("/edit_review/<int:recipe_id>")
+def edit_review(recipe_id):
+    require_login()
+
+    review = recipes.get_review(recipe_id, session["user_id"])
+
+    if not review:
+        abort(404)
+
+    recipe = recipes.get_recipe(recipe_id)
+
+    if not recipe:
+        abort(404)
+
+    return render_template("edit_review.html", review=review, recipe=recipe)
 
 @app.route("/edit_recipe/<int:recipe_id>")
 def edit_recipe(recipe_id):
