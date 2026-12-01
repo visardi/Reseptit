@@ -229,6 +229,11 @@ def create():
     username = request.form["username"]
     password1 = request.form["password1"]
     password2 = request.form["password2"]
+
+    if len(username) < 3 or len(username) > 30:
+        return "VIRHE: käyttäjätunnuksen pituus pitää olla 3-30 merkkiä pitkä"
+    if len(password1) < 3 or len(password1) > 30:
+        return "VIRHE: salasanan pituus pitää olla 3-30 merkkiä pitkä"
     if password1 != password2:
         return "VIRHE: salasanat eivät ole samat"
 
@@ -237,7 +242,7 @@ def create():
     except sqlite3.IntegrityError:
         return "VIRHE: tunnus on jo varattu"
 
-    return "Tunnus luotu"
+    return render_template("register_succes.html")
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -247,6 +252,10 @@ def login():
     if request.method == "POST":
         username = request.form["username"]
         password = request.form["password"]
+
+        if not username or not password:
+            return "VIRHE: tunnus ja salasana ovat pakollisia"
+
 
         user_id = users.check_login(username, password)
         if user_id:
