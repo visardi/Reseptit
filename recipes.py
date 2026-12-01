@@ -74,3 +74,34 @@ def find_recipes(query):
              WHERE INGREDIENTS LIKE ?
              ORDER BY id DESC"""
     return db.query(sql, ["%" + query + "%"])
+
+def add_review(recipe_id, user_id, rating, comment):
+    sql = """
+        INSERT INTO reviews
+        (recipe_id, user_id, rating, comment)
+        VALUES (?, ?, ?, ?)"""
+
+    db.execute(sql, [recipe_id, user_id, rating, comment])
+
+
+def get_reviews(recipe_id):
+    sql = """SELECT reviews.comment,
+                    reviews.rating,
+                    reviews.created_at,
+                    users.username
+                    FROM reviews
+                    JOIN users ON reviews.user_id = users.id
+                    WHERE reviews.recipe_id = ?
+                    ORDER BY reviews.created_at DESC"""
+
+    result = db.query(sql, [recipe_id])
+
+    return result
+
+
+def get_average_rating(recipe_id):
+    sql = "SELECT AVG(rating), COUNT(*) FROM reviews WHERE recipe_id = ?"
+
+    result = db.query(sql, [recipe_id])
+
+    return result[0]

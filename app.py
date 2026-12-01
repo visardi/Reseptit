@@ -45,7 +45,11 @@ def show_recipe(recipe_id):
     if not recipe:
         abort(404)
     classes = recipes.get_classes(recipe_id)
-    return render_template("show_recipe.html", recipe=recipe, classes=classes)
+    reviews = recipes.get_reviews(recipe_id)
+    average_rating, review_count = recipes.get_average_rating(recipe_id)
+
+    return render_template("show_recipe.html", recipe=recipe, classes=classes, reviews=reviews, average_rating=average_rating,
+        review_count=review_count)
 
 @app.route("/new_recipe")
 def new_recipe():
@@ -85,6 +89,18 @@ def create_recipe():
     recipes.add_recipe(name, cooking_time, ingredients, instructions, user_id, classes)
 
     return redirect("/")
+
+@app.route("/create_review", methods=["POST"])
+def create_review():
+    require_login()
+
+    recipe_id = request.form["recipe_id"]
+    rating = request.form["rating"]
+    comment = request.form["comment"]
+
+    recipes.add_review(recipe_id, session["user_id"], rating, comment)
+
+    return redirect(f"/recipe/{recipe_id}")
 
 @app.route("/edit_recipe/<int:recipe_id>")
 def edit_recipe(recipe_id):

@@ -45,6 +45,72 @@
   <p>
     <a href="/">Takaisin</a>
   </p>
+
+  
+<h2>Arvioi resepti</h2>
+
+{% if session.user_id %}
+<form action="/create_review" method="post">
+    <input
+        type="hidden"
+        name="recipe_id"
+        value="{{ recipe.id }}"
+    >
+
+    <p>
+        <label for="rating">Arvosana:</label>
+        <select name="rating" id="rating" required>
+            <option value="5">5 - Erinomainen</option>
+            <option value="4">4 - Hyvä</option>
+            <option value="3">3 - Keskiverto</option>
+            <option value="2">2 - Huono</option>
+            <option value="1">1 - Erittäin huono</option>
+        </select>
+    </p>
+
+    <p>
+        <label for="comment">Kommentti:</label>
+        <br>
+        <textarea
+            name="comment"
+            id="comment"
+            maxlength="1000"
+            required
+        ></textarea>
+    </p>
+
+    <button type="submit">Lähetä arvio</button>
+</form>
+
+{% else %}
+<p>
+    <a href="/login">Kirjaudu sisään</a>
+    arvioidaksesi reseptin.
+</p>
+{% endif %}
+
+
+  <h2>Arvostelut</h2>
+
+{% if review_count > 0 %}
+    <p>
+        Arvosana: {{ "%.1f"|format(average_rating) }} / 5
+        ({{ review_count }} arviota)
+    </p>
+{% else %}
+    <p>Ei vielä arvioita.</p>
+{% endif %}
+
+<ul>
+    {% for review in reviews %}
+        <li>
+            <strong>{{ review[3] }}</strong>
+            <p>Arvosana: {{ review[1] }} / 5</p>
+            <p>{{ review[0] }}</p>
+            <small>{{ review[2] }}</small>
+        </li>
+    {% endfor %}
+</ul>
 </body>
 
 </html>
