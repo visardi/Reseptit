@@ -1,15 +1,30 @@
- Sovelluksen testaaminen
-- aja komentorivillä komento git clone https://github.com/visardi/Reseptit.git
-- varmista että olet Reseptit -kansiossa minkä juuri kloonasit!
-- aja komento "python3 -m venv venv" luodaksesi virtuaaliympäristö
-- aja komento "source venv/bin/activate"
-- aja komento "pip install flask" ladataksesi flaskin samaan kansioon
-- aja komento "sqlite3 database.db < schema.sql" alustaaksesi tietokannan
-- aja komento "flask run" avataksesi web-sovelluksen paikallisesti omalla koneella
-- kopio saamasi osoite komentoriviltä ja liitä se selaimeen
-- testaa sovellusta
+## Sovelluksen asennus
 
+Kloonaa sovellus:
 
+```
+$ git clone https://github.com/visardi/Reseptit.git
+```
+
+Asenna `flask`-kirjasto:
+
+```
+$ pip install flask
+```
+
+Luo tietokannan taulut ja lisää alkutiedot:
+
+```
+$ sqlite3 database.db < schema.sql
+$ sqlite3 database.db < init.sql
+```
+
+Voit käynnistää sovelluksen näin:
+
+```
+$ flask run
+```
+ 
 
 
 # Reseptit
