@@ -226,9 +226,9 @@ def register():
 
 @app.route("/create", methods=["POST"])
 def create():
-    username = request.form["username"]
-    password1 = request.form["password1"]
-    password2 = request.form["password2"]
+    username = request.form.get("username", "").strip()
+    password1 = request.form.get("password1", "")
+    password2 = request.form.get("password2", "")
 
     if len(username) < 3 or len(username) > 30:
         return "VIRHE: käyttäjätunnuksen pituus pitää olla 3-30 merkkiä pitkä"
@@ -250,8 +250,8 @@ def login():
         return render_template("login.html")
 
     if request.method == "POST":
-        username = request.form["username"]
-        password = request.form["password"]
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
 
         if not username or not password:
             return "VIRHE: tunnus ja salasana ovat pakollisia"
