@@ -1,5 +1,5 @@
 import sqlite3
-from flask import Flask
+from flask import Flask, flash
 from flask import abort, redirect, render_template, request, session
 import config
 import db
@@ -231,18 +231,29 @@ def create():
     password2 = request.form.get("password2", "")
 
     if len(username) < 3 or len(username) > 30:
-        return "VIRHE: käyttäjätunnuksen pituus pitää olla 3-30 merkkiä pitkä"
+        flash("VIRHE: käyttäjätunnuksen pituus pitää olla 3-30 merkkiä")
+        return redirect("/register")
     if len(password1) < 3 or len(password1) > 30:
-        return "VIRHE: salasanan pituus pitää olla 3-30 merkkiä pitkä"
+        flash("VIRHE: käyttäjätunnuksen pituus pitää olla 3-30 merkkiä")
+        return redirect("/register")
+
+    if not password1.strip():
+        flash("VIRHE: salasana ei voi olla pelkkiä välilyöntejä")
+        return redirect("/register")
+
     if password1 != password2:
-        return "VIRHE: salasanat eivät ole samat"
+        flash("VIRHE: salasanat eivät ole samat")
+        return redirect("/register")
+
 
     try:
         users.create_user(username, password1)
     except sqlite3.IntegrityError:
-        return "VIRHE: tunnus on jo varattu"
+        flash("VIRHE: tunnus on jo varattu")
+        return redirect("/register")
 
-    return render_template("register_succes.html")
+    flash("Käyttäjätunnus luotu onnistuneesti!")
+    return redirect("/")
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -254,7 +265,8 @@ def login():
         password = request.form.get("password", "")
 
         if not username or not password:
-            return "VIRHE: tunnus ja salasana ovat pakollisia"
+            flash("VIRHE: tunnus ja salasana ovat pakollisia")
+            return redirect("/login")
 
 
         user_id = users.check_login(username, password)
@@ -263,7 +275,8 @@ def login():
             session["username"] = username
             return redirect("/")
         else:
-            return "VIRHE: väärä tunnus tai salasana"
+            flash("VIRHE: väärä tunnus tai salasana")
+            return redirect("/login")
 
 
 
