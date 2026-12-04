@@ -71,9 +71,9 @@ def remove_recipe(recipe_id):
 def find_recipes(query):
     sql = """SELECT id, name
              FROM recipes
-             WHERE INGREDIENTS LIKE ?
+             WHERE name LIKE ? OR INGREDIENTS LIKE ?
              ORDER BY id DESC"""
-    return db.query(sql, ["%" + query + "%"])
+    return db.query(sql, ["%" + query + "%", "%" + query + "%" ])
 
 def add_review(recipe_id, user_id, rating, comment):
     sql = """
