@@ -51,11 +51,7 @@
 
 {% if session.user_id %}
 <form action="/create_review" method="post">
-    <input
-        type="hidden"
-        name="recipe_id"
-        value="{{ recipe.id }}"
-    >
+    <input type="hidden" name="recipe_id" value="{{ recipe.id }}">
 
     <p>
         <label for="rating">Arvosana:</label>
@@ -71,14 +67,10 @@
     <p>
         <label for="comment">Kommentti:</label>
         <br>
-        <textarea
-            name="comment"
-            id="comment"
-            maxlength="1000"
-            required
-        ></textarea>
+        <textarea name="comment" id="comment" maxlength="1000" required></textarea>
     </p>
 
+    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
     <button type="submit">Lähetä arvio</button>
 </form>
 

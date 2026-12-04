@@ -12,11 +12,8 @@
 
     <form action="/update_review" method="post">
 
-        <input
-            type="hidden"
-            name="recipe_id"
-            value="{{ recipe.id }}"
-        >
+        <input type="hidden" name="recipe_id" value="{{ recipe.id }}">
+        <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
 
         <p>
             Arvosana:

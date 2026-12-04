@@ -11,6 +11,7 @@
   <p>Haluatko varmasti poistaa tämän reseptin?</p>
 
   <form action="/remove_recipe/{{recipe.id}}" method="post">
+    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
     <input type="submit" name ="remove" value="Poista resepti">
     <input type="submit" name="back" value="Palaa takaisin">
   </form>

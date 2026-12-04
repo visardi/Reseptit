@@ -6,12 +6,19 @@ import db
 import recipes
 import re
 import users
+import secrets
 
 app = Flask(__name__)
 app.secret_key = config.secret_key
 
 def require_login():
     if "user_id" not in session:
+        abort(403)
+
+def check_csrf():
+    if "csrf_token" not in request.form:
+        abort(403)
+    if request.form["csrf_token"] != session["csrf_token"]:
         abort(403)
 
 @app.route("/")
@@ -61,6 +68,7 @@ def new_recipe():
 @app.route("/create_recipe", methods=["POST"])
 def create_recipe():
     require_login()
+    check_csrf()
 
     name = request.form["name"]
     if not name or len(name) > 50:
@@ -94,6 +102,7 @@ def create_recipe():
 @app.route("/create_review", methods=["POST"])
 def create_review():
     require_login()
+    check_csrf()
 
     recipe_id = request.form["recipe_id"]
     rating = request.form["rating"]
@@ -106,6 +115,7 @@ def create_review():
 @app.route("/update_review", methods=["POST"])
 def update_review():
     require_login()
+    check_csrf()
 
     recipe_id = request.form["recipe_id"]
     rating = request.form["rating"]
@@ -163,6 +173,8 @@ def edit_recipe(recipe_id):
 @app.route("/update_recipe", methods=["POST"])
 def update_recipe():
     require_login()
+    check_csrf()
+
     recipe_id = request.form["recipe_id"]
     recipe = recipes.get_recipe(recipe_id)
     if not recipe:
@@ -212,6 +224,7 @@ def remove_recipe(recipe_id):
         return render_template("remove_recipe.html", recipe=recipe)
 
     if request.method == "POST":
+        check_csrf()
         if "remove" in request.form:
             recipes.remove_recipe(recipe_id)
             return redirect("/")
@@ -226,6 +239,8 @@ def register():
 
 @app.route("/create", methods=["POST"])
 def create():
+    check_csrf()
+
     username = request.form.get("username", "").strip()
     password1 = request.form.get("password1", "")
     password2 = request.form.get("password2", "")
@@ -261,6 +276,7 @@ def login():
         return render_template("login.html")
 
     if request.method == "POST":
+        check_csrf()
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
 
@@ -273,6 +289,7 @@ def login():
         if user_id:
             session["user_id"] = user_id
             session["username"] = username
+            session["csrf_token"] = secrets.token_hex(16)
             return redirect("/")
         else:
             flash("VIRHE: väärä tunnus tai salasana")

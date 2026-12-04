@@ -28,6 +28,7 @@
       Salasana: <br />
       <input type="password" name="password" minlength="3" maxlength="30" required/>
     </p>
+    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
     <input type="submit" value="Kirjaudu" />
     <a href="/">Takaisin</a>
   </form>
