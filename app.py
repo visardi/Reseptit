@@ -11,6 +11,11 @@ import secrets
 app = Flask(__name__)
 app.secret_key = config.secret_key
 
+@app.before_request
+def create_csrf_token():
+    if "csrf_token" not in session:
+        session["csrf_token"] = secrets.token_hex(16)
+        
 def require_login():
     if "user_id" not in session:
         abort(403)
