@@ -6,9 +6,8 @@
 </head>
 
 <body>
-  <p>
-    Käyttäjällä on yhteensä {{recipes | count }} reseptiä.
-  </p>
+  <h1>Käyttäjä {{ user.username }}</h1>
+
   <p>
   <h2>Reseptit</h2>
   <ul>
@@ -17,9 +16,12 @@
     {% endfor %}
   </ul>
   </p>
-  <h1>Käyttäjä {{ user.username }}</h1>
+
   <p>
-    <a href="/user">Takaisin</a>
+    Käyttäjällä on yhteensä {{recipes | count }} reseptiä.
+  </p>
+  <p>
+    <a href="/">Takaisin</a>
   </p>
 </body>
 
