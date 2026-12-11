@@ -6,6 +6,12 @@
 </head>
 
 <body>
+  {% with messages = get_flashed_messages() %}
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+  {% endwith %}
+  
   <form action="/create_recipe" method="post">
     <p>
       Reseptin nimi: <br />

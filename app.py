@@ -1,12 +1,15 @@
 import sqlite3
+import secrets
+import re
 from flask import Flask, flash
 from flask import abort, redirect, render_template, request, session
 import config
-import db
 import recipes
 import re
 import users
-import secrets
+import db
+
+
 
 app = Flask(__name__)
 app.secret_key = config.secret_key
@@ -75,18 +78,22 @@ def create_recipe():
     require_login()
     check_csrf()
 
-    name = request.form["name"]
+    name = request.form.get("name", "").strip()
     if not name or len(name) > 50:
-        abort(403)
+        flash("Reseptin nimi puuttuu tai se on liian pitkä!")
+        return redirect("/new_recipe")
     cooking_time = request.form["cooking_time"]
     if not cooking_time or not re.fullmatch("[1-9][0-9]{0,3}", cooking_time):
-        abort(403)
+        flash("Valmistusajan pitää olla numero!")
+        return redirect("/new_recipe")
     ingredients = request.form["ingredients"]
     if not ingredients or len(ingredients) > 1000:
-        abort(403)
+        flash("Ainesosat puuttuvat tai ovat liian pitkät!")
+        return redirect("/new_recipe")
     instructions= request.form["instructions"]
     if not instructions or len(instructions) > 1000:
-        abort(403)
+        flash("Valmistusohjeet puuttuvat tai ovat liian pitkät!")
+        return redirect("/new_recipe")
     user_id = session["user_id"]
 
     all_classes = recipes.get_all_classes()
@@ -109,11 +116,22 @@ def create_review():
     require_login()
     check_csrf()
 
+    
     recipe_id = request.form["recipe_id"]
-    rating = request.form["rating"]
-    comment = request.form["comment"]
+    rating = request.form.get("rating", "").strip()
+    if not rating.isdigit() or not 1 <= int(rating) <= 5:
+        flash("Arvosanan pitää olla kokonaisluku väliltä 1-5!")
+        return redirect(f"/recipe/{recipe_id}")
+    comment = request.form.get("comment", "").strip()
+    if not comment or len(comment) > 1000:
+        flash("Kommentti puuttuu tai on liian pitkä!")
+        return redirect(f"/recipe/{recipe_id}")
 
-    recipes.add_review(recipe_id, session["user_id"], rating, comment)
+    if recipes.has_review(recipe_id, session["user_id"]):
+        flash("Olet jo arvostellut tämän reseptin!")
+        return redirect(f"/recipe/{recipe_id}")
+
+    recipes.add_review(recipe_id, session["user_id"], int(rating), comment)
 
     return redirect(f"/recipe/{recipe_id}")
 
@@ -121,16 +139,16 @@ def create_review():
 def update_review():
     require_login()
     check_csrf()
-
+        
     recipe_id = request.form["recipe_id"]
-    rating = request.form["rating"]
-    comment = request.form["comment"]
-
+    rating = request.form.get("rating", "").strip()
     if not rating.isdigit() or not 1 <= int(rating) <= 5:
-        abort(400)
-
+        flash("Arvosanan pitää olla kokonaisluku väliltä 1-5!")
+        return redirect(f"/recipe/{recipe_id}")
+    comment = request.form.get("comment", "").strip()
     if not comment or len(comment) > 1000:
-        abort(400)
+        flash("Kommentti puuttuu tai on liian pitkä!")
+        return redirect(f"/recipe/{recipe_id}")
 
     review = recipes.get_review(recipe_id, session["user_id"])
 
@@ -188,18 +206,22 @@ def update_recipe():
         abort(403)
     
     recipe_id = request.form["recipe_id"]
-    name = request.form["name"]
+    name = request.form.get("name", "").strip()
     if not name or len(name) > 50:
-        abort(403)
+        flash("Reseptin nimi puuttuu tai se on liian pitkä!")
+        return redirect("/new_recipe")
     cooking_time = request.form["cooking_time"]
     if not cooking_time or not re.fullmatch("[1-9][0-9]{0,3}", cooking_time):
-        abort(403)
+        flash("Valmistusajan pitää olla numero!")
+        return redirect("/new_recipe")
     ingredients = request.form["ingredients"]
     if not ingredients or len(ingredients) > 1000:
-        abort(403)
+        flash("Ainesosat puuttuvat tai ovat liian pitkät!")
+        return redirect("/new_recipe")
     instructions= request.form["instructions"]
     if not instructions or len(instructions) > 1000:
-        abort(403)
+        flash("Valmistusohjeet puuttuvat tai ovat liian pitkät!")
+        return redirect("/new_recipe")
 
     all_classes = recipes.get_all_classes()
 
@@ -273,7 +295,7 @@ def create():
         return redirect("/register")
 
     flash("Käyttäjätunnus luotu onnistuneesti!")
-    return redirect("/")
+    return redirect("/login")
 
 @app.route("/login", methods=["GET", "POST"])
 def login():

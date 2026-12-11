@@ -12,13 +12,9 @@
     <p>
     Hakusana: <input type="text" name="query" value="{{ query }}">
     </p>
-    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
     <input type="submit" value="Hae">
-  </form>
-
-  <p>
     <a href="/">Takaisin</a>
-  </p>
+  </form>
 
   {% if query %}
   <h2>Tulokset</h2>

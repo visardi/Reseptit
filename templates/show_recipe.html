@@ -6,26 +6,33 @@
 </head>
 
 <body>
+  {% with messages = get_flashed_messages() %}
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+  {% endwith %}
+  <p>
+  <a href="/">Takaisin</a>
+  </p>
 
 
   <h1>{{recipe.name}}</h1>
   {% if session.user_id == recipe.user_id %}
   <p>
+    Olet kirjautunut nimellä {{ session.username }}
     <a href="/edit_recipe/{{recipe.id}}">Muokkaa</a>
     <a href="/remove_recipe/{{recipe.id}}">Poista</a>
   </p>
   {% endif %}
+ 
   <p>
-    Olet kirjautunut nimellä {{ session.username }}, id-numerosi on {{session.user_id}}
+    Valmistusaika: {{recipe.cooking_time}} min
   </p>
   <p>
-    {{recipe.cooking_time}} min
+    Ainesosat: {{recipe.ingredients}}
   </p>
   <p>
-    {{recipe.ingredients}}
-  </p>
-  <p>
-    {{recipe.instructions}}
+    Ohjeet: {{recipe.instructions}}
   </p>
   <p>
     Käyttäjä: <a href="/user/{{ recipe.user_id }}">{{ recipe.username }}</a>
@@ -40,13 +47,7 @@
     </ul>
   </p>
   {% endif %}
-
-
-  <p>
-    <a href="/">Takaisin</a>
-  </p>
-
-  
+ 
 <h2>Arvioi resepti</h2>
 
 {% if session.user_id %}

@@ -99,6 +99,13 @@ def get_reviews(recipe_id):
 
     return result
 
+def has_review(recipe_id, user_id):
+    """Tarkistaa, onko käyttäjä arvostellut reseptin."""
+    sql = """SELECT 1 FROM reviews
+             WHERE recipe_id = ? AND user_id = ?"""
+    result = db.query(sql, [recipe_id, user_id])
+    return len(result) > 0
+
 
 def get_average_rating(recipe_id):
     sql = "SELECT AVG(rating), COUNT(*) FROM reviews WHERE recipe_id = ?"
