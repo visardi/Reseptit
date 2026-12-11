@@ -1,30 +1,24 @@
-<!DOCTYPE html>
-<html>
+{% extends "layout.html" %}
 
-<head>
-  <title>Etsi resepti</title>
-</head>
+{% block title %}Etsi resepti{% endblock %}
 
-<body>
-  <h1>Etsi resepti</h1>
+{% block content %}
+<h2>Etsi resepti</h2>
  
-  <form action="/find_recipe" method="get">
-    <p>
-    Hakusana: <input type="text" name="query" value="{{ query }}">
-    </p>
-    <input type="submit" value="Hae">
-    <a href="/">Takaisin</a>
-  </form>
+<form action="/find_recipe" method="get">
+  <p>
+  Hakusana: <input type="text" name="query" value="{{ query }}">
+  </p>
+  <input type="submit" value="Hae">
+</form>
 
-  {% if query %}
-  <h2>Tulokset</h2>
+{% if query %}
+<h2>Tulokset</h2>
   
-  <ul>
-    {% for recipe in results %}
-    <li><a href="/recipe/{{ recipe.id}}">{{ recipe.name }}</a></li>
-    {% endfor %}
-  </ul>
-  {% endif %}
-</body>
-
-</html>
+<ul>
+  {% for recipe in results %}
+  <li><a href="/recipe/{{ recipe.id}}">{{ recipe.name }}</a></li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

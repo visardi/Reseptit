@@ -1,39 +1,20 @@
-<!DOCTYPE html>
-<html>
+{% extends "layout.html" %}
 
-<head>
-  <title>Kirjautuminen</title>
-</head>
+{% block title %}Kirjaudu sisään{% endblock %}
 
-<body>
-  {% with messages = get_flashed_messages() %}
-  {% for message in messages %}
-    <p>{{ message }}</p>
-  {% endfor %}
-  {% endwith %}
-  {% if session.username %}
+{% block content %}
+<h2>Kirjaudu sisään</h2>
+
+<form action="/login" method="post">
   <p>
-    Olet kirjautunut nimellä {{ session.username }}
+    Tunnus: <br />
+    <input type="text" name="username" minlength="3" maxlength="30" required/>
   </p>
   <p>
-    <a href="/logout">Kirjaudu ulos</a>
+    Salasana: <br />
+    <input type="password" name="password" minlength="3" maxlength="30" required/>
   </p>
-  {% else %}
-  <form action="/login" method="post">
-    <p>
-      Tunnus: <br />
-      <input type="text" name="username" minlength="3" maxlength="30" required/>
-    </p>
-    <p>
-      Salasana: <br />
-      <input type="password" name="password" minlength="3" maxlength="30" required/>
-    </p>
-    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
-    <input type="submit" value="Kirjaudu" />
-    <a href="/">Takaisin</a>
-  </form>
-  {% endif %}
+  <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
+  <input type="submit" value="Kirjaudu" />
 
-</body>
-
-</html>
+{% endblock %}

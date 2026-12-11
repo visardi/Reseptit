@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>{% block title %}{% endblock %}</title>
+</head>
+
+<body>
+  {% with messages = get_flashed_messages() %}
+  {% for message in messages %}
+    <p>{{ message }}</p>
+  {% endfor %}
+  {% endwith %}
+  
+  <h1>Reseptit</h1>
+  {% if session.username %}
+  <p>
+    Olet kirjautunut nimellä <a href="/user/{{ session.user_id }}">{{ session.username }}</a>
+  </p>
+  {% endif %}
+  
+  <p>
+    <a href="/">Etusivu</a> |
+    <a href="/find_recipe">Etsi resepti</a> |
+  {% if session.user_id %}
+    <a href="/new_recipe">Lisää uusi resepti</a> |
+    <a href="/logout">Kirjaudu ulos</a> 
+  {% else %}
+    <a href="/login">Kirjaudu</a> |
+    <a href="/register">Luo tunnus</a>
+  {% endif %}
+  </p>
+
+  {% block content %}{% endblock %}
+</body>
+
+</html>

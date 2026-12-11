@@ -1,25 +1,11 @@
-<!DOCTYPE html>
-<html>
+{% extends "layout.html" %}
 
-<head>
-  <title>{{recipe.name}}</title>
-</head>
+{% block title %}{{ recipe.name }}{% endblock %}
 
-<body>
-  {% with messages = get_flashed_messages() %}
-    {% for message in messages %}
-        <p>{{ message }}</p>
-    {% endfor %}
-  {% endwith %}
-  <p>
-  <a href="/">Takaisin</a>
-  </p>
-
-
-  <h1>{{recipe.name}}</h1>
+{% block content %}
+  <h2>{{ recipe.name }}</h2>
   {% if session.user_id == recipe.user_id %}
   <p>
-    Olet kirjautunut nimellä {{ session.username }}
     <a href="/edit_recipe/{{recipe.id}}">Muokkaa</a>
     <a href="/remove_recipe/{{recipe.id}}">Poista</a>
   </p>
@@ -35,7 +21,7 @@
     Ohjeet: {{recipe.instructions}}
   </p>
   <p>
-    Käyttäjä: <a href="/user/{{ recipe.user_id }}">{{ recipe.username }}</a>
+    Reseptin tekijä: <a href="/user/{{ recipe.user_id }}">{{ recipe.username }}</a>
   </p>
   {% if classes %}
   <p>
@@ -83,7 +69,7 @@
 {% endif %}
 
 
-  <h2>Arvostelut</h2>
+  <h3>Arvostelut</h3>
 
 {% if review_count > 0 %}
     <p>
@@ -109,6 +95,4 @@
     {% endfor %}
   
 </ul>
-</body>
-
-</html>
+{% endblock %}
