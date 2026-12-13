@@ -15,10 +15,10 @@
     Valmistusaika: {{recipe.cooking_time}} min
   </p>
   <p>
-    Ainesosat: {{recipe.ingredients}}
+    Ainesosat: {{recipe.ingredients | show_lines }}
   </p>
   <p>
-    Ohjeet: {{recipe.instructions}}
+    Ohjeet: {{recipe.instructions | show_lines }}
   </p>
   <p>
     Reseptin tekijä: <a href="/user/{{ recipe.user_id }}">{{ recipe.username }}</a>

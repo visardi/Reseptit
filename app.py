@@ -8,11 +8,17 @@ import recipes
 import re
 import users
 import db
-
+import markupsafe
 
 
 app = Flask(__name__)
 app.secret_key = config.secret_key
+
+@app.template_filter()
+def show_lines(content):
+    content = str(markupsafe.escape(content))
+    content = content.replace("\n", "<br />")
+    return markupsafe.Markup(content)
 
 @app.before_request
 def create_csrf_token():
