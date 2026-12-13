@@ -30,7 +30,16 @@ def add_recipe(name, cooking_time, ingredients, instructions, user_id, classes):
         db.execute(sql, [recipe_id, title,  value])
 
 def get_recipes():
-    sql = "SELECT id, name FROM recipes ORDER BY id DESC"
+    sql = """SELECT recipes.id, recipes.name,
+                    users.id AS user_id,
+                    users.username,
+                    AVG(reviews.rating) AS rating,
+                    COUNT(reviews.id) AS review_count
+             FROM recipes
+             JOIN users ON recipes.user_id = users.id
+             LEFT JOIN reviews ON recipes.id = reviews.recipe_id
+             GROUP BY recipes.id
+             ORDER BY recipes.id DESC"""
     return db.query(sql)
 
 def get_recipe(recipe_id):

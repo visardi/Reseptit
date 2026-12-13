@@ -3,6 +3,7 @@
 
 <head>
   <title>{% block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="/static/main.css">
 </head>
 
 <body>
@@ -11,7 +12,7 @@
     <p>{{ message }}</p>
   {% endfor %}
   {% endwith %}
-  
+
   <h1>Reseptit</h1>
   {% if session.username %}
   <p>
